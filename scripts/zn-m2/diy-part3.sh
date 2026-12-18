@@ -22,5 +22,5 @@ git clone https://github.com/sbwml/packages_lang_golang -b 26.x feeds/packages/l
 # ttyd免登陆
 sed -i -r 's#/bin/login#/bin/login -f root#g' feeds/packages/utils/ttyd/files/ttyd.config
 
-# design修改proxy链接
-sed -i -r "s#navbar_proxy = 'openclash'#navbar_proxy = 'passwall'#g" feeds/luci/themes/luci-theme-design/luasrc/view/themes/design/header.htm
+# design修改proxy链接：原配置指向 passwall（已禁用），改为指向已启用的 OpenClash
+sed -i -r "s#navbar_proxy = '[^']*'#navbar_proxy = 'openclash'#g" feeds/luci/themes/luci-theme-design/luasrc/view/themes/design/header.htm
